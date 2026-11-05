@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Travel Story & Status Generator | Vellore Discover</title>
+    <meta name="description" content="Turn your Vellore travel photos into an AI-powered story and status with animated vertical video export.">
+
+    <!-- Stylesheets with cache busters -->
+    <link rel="stylesheet" href="css/style.css?v=2.2">
+    <link rel="stylesheet" href="css/travel-story.css?v=2.2">
+</head>
+
+<body class="travel-story-body">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar travel-navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                Vellore<span>Discover</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#explore">Explore</a>
+                <a href="index.html#categories">Categories</a>
+                <a href="developers.html">About</a>
+                <a href="saved-places.html">🔖 Saved Places</a>
+                <a href="my-trips.html">🗺️ My Trips</a>
+                <a href="travel-story.html" class="active">✨ Travel Story</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="login.html" class="login-btn">Login</a>
+                <button class="menu-btn" aria-label="Open menu">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTAINER ================= -->
+    <main class="story-main">
+
+        <!-- HERO HEADER -->
+        <section class="story-hero">
+            <div class="story-hero-content">
+                <span class="story-badge">AI MULTIMEDIA STUDIO</span>
+                <h1>Create Your <span>AI Travel Story</span></h1>
+                <p>
+                    Turn your favourite Vellore travel memories into a beautiful, personalized story.
+                    Select official gallery photos, upload your own private shots, or combine both into an exportable vertical MP4 video.
+                </p>
+
+                <!-- TOP VIEW SWITCHER TABS -->
+                <div class="story-view-tabs" role="tablist">
+                    <button id="tabCreateStory" class="story-tab-btn active" role="tab" aria-selected="true">
+                        ✨ Create New Story
+                    </button>
+                    <button id="tabMyStories" class="story-tab-btn" role="tab" aria-selected="false">
+                        📂 My Saved Stories <span id="myStoriesCountBadge" class="tab-badge">0</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             VIEW 0: PUBLIC STORY & VIDEO VIEWER (when ?storyId=... is opened)
+             ======================================================== -->
+        <section id="publicStoryView" class="story-view-section" style="display: none;">
+            <div class="public-story-container">
+                <div class="public-story-card">
+                    <div class="public-story-badge-bar">
+                        <span id="publicStoryBadge" class="story-badge">📍 VELLORE TRAVEL STORY</span>
+                        <span id="publicStoryDate" class="public-story-date"></span>
+                    </div>
+
+                    <h1 id="publicStoryTitle" class="public-story-h1">Travel Story</h1>
+                    <p id="publicStoryIntro" class="public-story-intro"></p>
+
+                    <!-- Video / Story Stage Mockup -->
+                    <div class="public-player-wrapper">
+                        <div class="phone-frame theme-heritage" id="publicPlayerFrame">
+                            <!-- Native Video Player for exported MP4 -->
+                            <video id="publicStoryVideoEl" class="public-story-video" controls autoplay loop playsinline style="display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 28px;"></video>
+
+                            <!-- Fallback animated slide player if video not exported yet -->
+                            <div id="publicSlidePlayerEl" class="phone-screen" style="display: none;">
+                                <div class="player-header">
+                                    <span class="player-location-badge" id="publicLocationBadge">📍 Vellore</span>
+                                    <span class="player-counter" id="publicCounter">1 / 1</span>
+                                </div>
+                                <div class="player-media-container">
+                                    <img id="publicSlideImage" src="" alt="Slide" class="player-slide-img">
+                                </div>
+                                <div class="player-footer">
+                                    <h4 id="publicSlideTitle">Story Title</h4>
+                                    <p id="publicSlideCaption">Caption</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="public-story-actions">
+                        <a id="btnPublicDownload" href="#" class="btn btn-emerald" download>
+                            📥 Download MP4 Video
+                        </a>
+                        <button type="button" class="btn btn-primary" onclick="shareCurrentStory()">
+                            📤 Share on WhatsApp
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="switchToCreateTab()">
+                            ✨ Create Your Own Story
+                        </button>
+                        <a href="index.html" class="btn btn-secondary">
+                            🏠 Explore Vellore
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             VIEW 1: STORY BUILDER WORKSPACE
+             ======================================================== -->
+        <section id="storyBuilderView" class="story-view-section active">
+
+            <!-- STEP 1: CHOOSE SOURCES & LOCATION -->
+            <div class="story-card step-card">
+                <div class="step-header">
+                    <div class="step-num">1</div>
+                    <div>
+                        <h2>Select Destination & Photo Sources</h2>
+                        <p>Associate your story with a Vellore landmark or create a personal travel journal.</p>
+                    </div>
+                </div>
+
+                <div class="step-content">
+                    <!-- Source Mode Selector -->
+                    <div class="source-mode-selector">
+                        <label class="source-mode-card" data-mode="gallery">
+                            <input type="radio" name="sourceMode" value="gallery" checked>
+                            <span class="mode-icon">🏛️</span>
+                            <span class="mode-title">Official Gallery</span>
+                            <span class="mode-desc">Choose from 580+ verified Vellore Landmark photos</span>
+                        </label>
+
+                        <label class="source-mode-card" data-mode="upload">
+                            <input type="radio" name="sourceMode" value="upload">
+                            <span class="mode-icon">📸</span>
+                            <span class="mode-title">Upload My Photos</span>
+                            <span class="mode-desc">Upload personal travel photos securely from your device</span>
+                        </label>
+
+                        <label class="source-mode-card" data-mode="combine">
+                            <input type="radio" name="sourceMode" value="combine">
+                            <span class="mode-icon">🌟</span>
+                            <span class="mode-title">Combine Both</span>
+                            <span class="mode-desc">Mix official landmark shots with your personal memories</span>
+                        </label>
+                    </div>
+
+                    <!-- Destination Place Picker -->
+                    <div class="destination-picker-row">
+                        <div class="picker-group">
+                            <label for="storyPlaceSelect" class="input-label">Select Landmark / Destination:</label>
+                            <div class="select-search-wrapper">
+                                <select id="storyPlaceSelect" class="form-select">
+                                    <option value="">-- Choose a Vellore Landmark (e.g. Vellore Fort, Sripuram) --</option>
+                                    <option value="__custom__">✨ Personal Adventure (No specific landmark)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="picker-group">
+                            <label for="customStoryLocation" class="input-label">Optional Story / Trip Tag:</label>
+                            <input type="text" id="customStoryLocation" class="form-input" placeholder="e.g. Weekend Road Trip, Family Outing" maxlength="80">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: PHOTO PICKER & TRAY WORKSPACE -->
+            <div class="story-card step-card">
+                <div class="step-header">
+                    <div class="step-num">2</div>
+                    <div>
+                        <h2>Select & Sequence Photos</h2>
+                        <p>Pick between <strong>3 to 10 photos</strong>. Reorder or remove as desired.</p>
+                    </div>
+                </div>
+
+                <div class="photo-workspace-grid">
+
+                    <!-- LEFT: PHOTO SOURCES PANEL -->
+                    <div class="photo-sources-panel">
+
+                        <!-- OFFICIAL GALLERY TAB VIEW -->
+                        <div id="gallerySourceSection" class="source-pane active">
+                            <div class="pane-header">
+                                <h3>🏛️ Official Gallery Photos</h3>
+                                <span id="galleryAvailableCount" class="count-tag">Select a landmark</span>
+                            </div>
+
+                            <div id="galleryPhotosGrid" class="gallery-photos-grid">
+                                <div class="empty-gallery-prompt">
+                                    <span class="prompt-icon">🔍</span>
+                                    <p>Select a destination above to browse official photographs.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PERSONAL UPLOAD TAB VIEW -->
+                        <div id="uploadSourceSection" class="source-pane">
+                            <div class="pane-header">
+                                <h3>📸 Personal Photo Upload</h3>
+                                <span class="count-tag">Max 10MB per photo (JPEG, PNG, WebP)</span>
+                            </div>
+
+                            <!-- Drag and Drop Zone -->
+                            <div id="storyDropZone" class="story-dropzone" tabindex="0">
+                                <input type="file" id="storyFileInput" accept="image/jpeg,image/png,image/webp" multiple hidden>
+                                <span class="drop-icon">📁</span>
+                                <h4>Drag & Drop your photos here</h4>
+                                <p>or <button type="button" id="browsePhotosBtn" class="browse-link-btn">browse files</button> from your device</p>
+                                <span class="drop-hint">You can select multiple photos at once</span>
+                            </div>
+
+                            <!-- Upload Queue Preview -->
+                            <div id="stagedUploadsSection" class="staged-uploads-section" style="display: none;">
+                                <div class="staged-header">
+                                    <h4>Ready to Upload (<span id="stagedCount">0</span>)</h4>
+                                    <button type="button" id="startUploadBtn" class="btn btn-primary btn-sm">
+                                        ☁️ Upload to Story
+                                    </button>
+                                </div>
+                                <div id="stagedThumbnails" class="staged-thumbnails-grid"></div>
+                                <div id="uploadProgressBarContainer" class="upload-progress-container" style="display: none;">
+                                    <div class="upload-progress-bar" id="uploadProgressBar"></div>
+                                    <span id="uploadProgressText" class="progress-text">Uploading...</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT: SELECTED STORY PHOTOS TRAY -->
+                    <div class="selected-tray-panel">
+                        <div class="tray-header">
+                            <div>
+                                <h3>Ordered Story Selection</h3>
+                                <p class="tray-subtitle">Photos appear in this exact order</p>
+                            </div>
+                            <span id="selectionCounter" class="selection-pill alert-warning">
+                                0 / 10 selected (min 3)
+                            </span>
+                        </div>
+
+                        <!-- Selected Thumbnails List -->
+                        <div id="selectedPhotosList" class="selected-photos-list">
+                            <div class="empty-tray-notice">
+                                <span class="tray-empty-icon">🖼️</span>
+                                <p>No photos selected yet.</p>
+                                <span>Choose official gallery photos or upload your own to begin.</span>
+                            </div>
+                        </div>
+
+                        <!-- Generate Story CTA Button -->
+                        <div class="tray-action-box">
+                            <button id="generateStoryBtn" type="button" class="btn btn-emerald btn-block" disabled>
+                                <span class="btn-icon">✨</span>
+                                <span class="btn-text">Generate AI Story</span>
+                            </button>
+                            <p id="generateRequirementHint" class="requirement-hint">
+                                Select at least 3 photos to generate your story.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- STEP 3 & 4: STORY EDITOR & 9:16 VERTICAL PREVIEW -->
+            <div id="storyEditorSection" class="story-card step-card" style="display: none;">
+                <div class="step-header">
+                    <div class="step-num">3</div>
+                    <div>
+                        <h2>Edit Story & Preview Vertical Video</h2>
+                        <p>Customize the AI-crafted narrative, choose your design theme, and test the animated 9:16 preview.</p>
+                    </div>
+                </div>
+
+                <div class="editor-workspace-layout">
+
+                    <!-- LEFT: STORY FORM CONTROLS -->
+                    <div class="editor-controls-col">
+
+                        <!-- Title & Intro -->
+                        <div class="form-group">
+                            <label for="editStoryTitle" class="input-label">Story Title:</label>
+                            <input type="text" id="editStoryTitle" class="form-input font-bold" placeholder="Give your travel story a title..." maxlength="120">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editStoryIntro" class="input-label">Introduction / Hook:</label>
+                            <textarea id="editStoryIntro" class="form-textarea" rows="2" placeholder="Brief introduction to your travel story..." maxlength="400"></textarea>
+                        </div>
+
+                        <!-- Design & Transitions Row -->
+                        <div class="form-row-grid">
+                            <div class="form-group">
+                                <label for="storyThemeSelect" class="input-label">Visual Theme:</label>
+                                <select id="storyThemeSelect" class="form-select">
+                                    <option value="heritage">🏛️ Heritage Journey (Classic)</option>
+                                    <option value="nature">🌿 Nature Escape (Emerald)</option>
+                                    <option value="temple">🕉️ Temple Trail (Golden)</option>
+                                    <option value="colorful">🎨 Colourful Memories (Sunset)</option>
+                                    <option value="minimal">✒️ Minimal Travel Diary (Slate)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="storyTransitionSelect" class="input-label">Transition Style:</label>
+                                <select id="storyTransitionSelect" class="form-select">
+                                    <option value="fade">Smooth Fade</option>
+                                    <option value="slide">Dynamic Slide</option>
+                                    <option value="zoom">Ken Burns Zoom</option>
+                                    <option value="crossfade">Crossfade</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="storyDurationSelect" class="input-label">Slide Speed:</label>
+                                <select id="storyDurationSelect" class="form-select">
+                                    <option value="2">Fast (2s / slide)</option>
+                                    <option value="3" selected>Standard (3s / slide)</option>
+                                    <option value="4">Relaxed (4s / slide)</option>
+                                    <option value="5">Cinematic (5s / slide)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Per-Slide Captions List -->
+                        <div class="form-group">
+                            <div class="caption-header-row">
+                                <label class="input-label">Per-Slide Captions:</label>
+                                <button type="button" id="regenerateCaptionsBtn" class="text-btn">
+                                    🔄 Regenerate with AI
+                                </button>
+                            </div>
+
+                            <div id="slideCaptionsList" class="slide-captions-list"></div>
+                        </div>
+
+                        <!-- Closing Message -->
+                        <div class="form-group">
+                            <label for="editStoryClosing" class="input-label">Closing Thought / Reflection:</label>
+                            <textarea id="editStoryClosing" class="form-textarea" rows="2" placeholder="Concluding thought..." maxlength="300"></textarea>
+                        </div>
+
+                        <!-- Final Action Buttons -->
+                        <div class="editor-actions-row">
+                            <button id="saveStoryBtn" type="button" class="btn btn-primary">
+                                <span class="btn-icon">💾</span>
+                                <span class="btn-text">Save Story</span>
+                            </button>
+
+                            <button id="exportVideoBtn" type="button" class="btn btn-emerald">
+                                <span class="btn-icon">🎬</span>
+                                <span class="btn-text">Export MP4 Video</span>
+                            </button>
+                        </div>
+
+                        <!-- Status Box -->
+                        <div id="editorStatusBox" class="editor-status-box" style="display: none;"></div>
+
+                    </div>
+
+                    <!-- RIGHT: 9:16 VERTICAL PHONE PREVIEW -->
+                    <div class="editor-preview-col">
+                        <div class="preview-header">
+                            <h3>📱 9:16 Animated Story Preview</h3>
+                            <span class="preview-hint">Vertical mobile format</span>
+                        </div>
+
+                        <!-- Phone Mockup Container -->
+                        <div class="phone-frame-wrapper">
+                            <div class="phone-frame theme-heritage" id="storyPlayerFrame">
+                                <!-- Top Segmented Progress Indicators -->
+                                <div class="player-progress-segments" id="playerProgressSegments"></div>
+
+                                <!-- Top Overlay Info -->
+                                <div class="player-top-header">
+                                    <span id="playerLocationBadge" class="player-location-badge">📍 Vellore</span>
+                                    <span id="playerCounter" class="player-slide-counter">1 / 5</span>
+                                </div>
+
+                                <!-- Current Animated Slide Image -->
+                                <div class="player-slide-stage">
+                                    <img id="playerSlideImage" src="" alt="Story slide" class="player-slide-img">
+                                </div>
+
+                                <!-- Bottom Caption Overlay Card -->
+                                <div class="player-caption-card" id="playerCaptionCard">
+                                    <h4 id="playerStoryTitle" class="player-story-title">Story Title</h4>
+                                    <p id="playerSlideCaption" class="player-slide-caption">Slide caption text here...</p>
+                                </div>
+
+                                <!-- Hidden Canvas for High-Speed Client Video Export -->
+                                <canvas id="exportCanvas" width="720" height="1280" style="display: none;"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Player Playback Controls -->
+                        <div class="player-controls-bar">
+                            <button id="btnPlayerPrev" type="button" class="control-btn" title="Previous Slide">⏮</button>
+                            <button id="btnPlayerPlayPause" type="button" class="control-btn primary-control" title="Play / Pause">▶</button>
+                            <button id="btnPlayerNext" type="button" class="control-btn" title="Next Slide">⏭</button>
+                            <button id="btnPlayerRestart" type="button" class="control-btn" title="Restart">↺</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ========================================================
+             VIEW 2: MY SAVED STORIES
+             ======================================================== -->
+        <section id="myStoriesView" class="story-view-section">
+            <div class="story-card">
+                <div class="section-title-row">
+                    <div>
+                        <h2>My Saved Travel Stories</h2>
+                        <p>View, edit, export, or manage your personal Vellore travel stories.</p>
+                    </div>
+                    <button type="button" id="btnRefreshStories" class="btn btn-secondary btn-sm">
+                        🔄 Refresh
+                    </button>
+                </div>
+
+                <div id="myStoriesGrid" class="my-stories-grid">
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Loading your saved travel stories...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>© 2026 Vellore Discover. All Rights Reserved.</p>
+            <p>Made with ❤️ for Vellore Heritage & Tourism</p>
+        </div>
+    </footer>
+
+    <!-- Exporting Loading Modal -->
+    <div id="exportModal" class="story-modal" style="display: none;">
+        <div class="story-modal-card">
+            <div class="modal-spinner"></div>
+            <h3 id="modalTitle">Rendering Vertical MP4 Video...</h3>
+            <p id="modalDesc">Encoding slides, transitions, and audio overlays. This may take 10–20 seconds.</p>
+            <div class="modal-progress-track">
+                <div id="modalProgressBar" class="modal-progress-fill"></div>
+            </div>
+            <div id="modalActionArea" style="margin-top: 15px;"></div>
+        </div>
+    </div>
+
+    <!-- Dedicated Social Share Modal -->
+    <div id="socialShareModal" class="story-modal" style="display: none;">
+        <div class="story-modal-card share-modal-card">
+            <button type="button" class="modal-close-x" onclick="closeShareModal()" aria-label="Close share modal">×</button>
+            <div class="share-modal-header">
+                <span class="share-badge">SHARE YOUR STORY</span>
+                <h3 id="shareModalTitle">Share to Social Media</h3>
+                <p id="shareModalSubtitle">Share your generated vertical video story with friends on WhatsApp, Instagram, and Facebook.</p>
+            </div>
+
+            <!-- Prominent Download Box (Works 100% locally & offline) -->
+            <div id="shareDownloadArea" style="margin-bottom: 16px;"></div>
+
+            <!-- Social Share Grid -->
+            <div class="share-grid">
+                <button type="button" class="share-btn share-whatsapp" onclick="shareToWhatsApp()">
+                    <span class="share-icon">🟢</span>
+                    <span class="share-label">WhatsApp</span>
+                </button>
+                <button type="button" class="share-btn share-instagram" onclick="shareToInstagram()">
+                    <span class="share-icon">🟣</span>
+                    <span class="share-label">Instagram</span>
+                </button>
+                <button type="button" class="share-btn share-facebook" onclick="shareToFacebook()">
+                    <span class="share-icon">🔵</span>
+                    <span class="share-label">Facebook</span>
+                </button>
+                <button type="button" class="share-btn share-native" onclick="shareNativeSheet()">
+                    <span class="share-icon">📤</span>
+                    <span class="share-label">More...</span>
+                </button>
+            </div>
+
+            <!-- Copy Link Input Box -->
+            <div class="share-copy-box">
+                <input type="text" id="shareUrlInput" readonly value="">
+                <button type="button" id="btnCopyShareUrl" class="btn btn-secondary btn-sm" onclick="copyShareUrl()">
+                    📋 Copy Link
+                </button>
+            </div>
+
+            <!-- Instagram helper tip box -->
+            <div id="instaHelperBox" class="insta-helper-box" style="display: none;">
+                <h4>📸 How to share to Instagram:</h4>
+                <ol>
+                    <li>Click <strong>Download MP4 Video</strong> above to save it to your device.</li>
+                    <li>Open <strong>Instagram</strong> and tap <strong>+ (New Story or Reel)</strong>.</li>
+                    <li>Select the downloaded MP4 video from your photos/gallery.</li>
+                    <li>Your story title and link are copied to your clipboard — paste in caption or link sticker!</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Video Attachment Guide Modal -->
+    <div id="whatsappVideoGuideModal" class="story-modal" style="display: none;">
+        <div class="story-modal-card">
+            <button type="button" class="modal-close-x" onclick="closeWhatsappGuideModal()" aria-label="Close">×</button>
+            <div style="font-size: 2.8rem; margin-bottom: 10px;">🟢🎬</div>
+            <h3 style="margin-bottom: 6px;">Send Video in WhatsApp</h3>
+            <p style="color: var(--vd-gray-700); font-size: 0.88rem; margin-bottom: 15px;">
+                To share your <strong>actual playable video short</strong> in WhatsApp:
+            </p>
+            <div class="wa-steps-box">
+                <div class="wa-step">
+                    <span class="wa-step-num">1</span>
+                    <span>Your MP4 video short was automatically downloaded to your <strong>Downloads</strong> folder.</span>
+                </div>
+                <div class="wa-step">
+                    <span class="wa-step-num">2</span>
+                    <span>Open <strong>WhatsApp Web</strong> or your WhatsApp desktop app.</span>
+                </div>
+                <div class="wa-step">
+                    <span class="wa-step-num">3</span>
+                    <span><strong>Drag &amp; drop</strong> the downloaded video file into the chat (or click 📎 <strong>Attach &gt; Photos &amp; Videos</strong>).</span>
+                </div>
+            </div>
+            <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 8px;">
+                <a id="btnWaOpenWeb" href="https://web.whatsapp.com" target="_blank" rel="noopener" class="btn btn-emerald btn-block" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    💬 Open WhatsApp Web to Send Video
+                </a>
+                <a id="btnWaReDownload" href="#" class="btn btn-secondary btn-block" download style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    📥 Download Video File Again
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/auth-ui.js?v=2.2"></script>
+    <script src="js/travel-story.js?v=2.2"></script>
+</body>
+
+</html>

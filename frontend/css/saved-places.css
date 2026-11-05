@@ -1,0 +1,1007 @@
+/* =========================================================
+   MY SAVED PLACES
+   ========================================================= */
+
+.saved-places-page {
+    min-height: calc(100vh - 160px);
+    background:
+        linear-gradient(
+            180deg,
+            #f8fafc 0%,
+            #ffffff 100%
+        );
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.saved-places-hero {
+    position: relative;
+    padding: 70px 20px 65px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef2ff 0%,
+            #f5f3ff 45%,
+            #ecfeff 100%
+        );
+}
+
+
+.saved-places-hero::before {
+    content: "";
+    position: absolute;
+
+    width: 280px;
+    height: 280px;
+
+    top: -130px;
+    right: 8%;
+
+    border-radius: 50%;
+
+    background:
+        rgba(99, 102, 241, 0.10);
+
+    pointer-events: none;
+}
+
+
+.saved-places-hero::after {
+    content: "";
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    bottom: -130px;
+    left: 8%;
+
+    border-radius: 50%;
+
+    background:
+        rgba(6, 182, 212, 0.08);
+
+    pointer-events: none;
+}
+
+
+.saved-places-hero-content {
+    position: relative;
+    z-index: 1;
+
+    max-width: 900px;
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+
+.saved-places-icon {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+
+    margin-bottom: 18px;
+
+    border-radius: 18px;
+
+    background: #ffffff;
+
+    font-size: 30px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+
+.saved-places-hero h1 {
+    margin: 0 0 12px;
+
+    color: #111827;
+
+    font-size: clamp(
+        32px,
+        5vw,
+        48px
+    );
+
+    font-weight: 800;
+
+    letter-spacing: -1px;
+}
+
+
+.saved-places-hero p {
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    color: #64748b;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   MAIN SECTION
+   ========================================================= */
+
+.saved-places-section {
+    padding: 50px 20px 80px;
+}
+
+
+.saved-places-container {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   SECTION HEADING
+   ========================================================= */
+
+.saved-places-heading {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+
+.saved-places-heading h2 {
+    margin: 0 0 6px;
+
+    color: #111827;
+
+    font-size: 28px;
+
+    font-weight: 800;
+}
+
+
+.saved-places-heading p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+
+.saved-places-count {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 80px;
+
+    padding: 9px 14px;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 999px;
+
+    background: #ffffff;
+
+    color: #475569;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    box-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+
+/* =========================================================
+   SAVED PLACES GRID
+   ========================================================= */
+
+.saved-places-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            3,
+            minmax(0, 1fr)
+        );
+
+    gap: 24px;
+}
+
+
+/* =========================================================
+   SAVED PLACE CARD
+   ========================================================= */
+
+.saved-place-card {
+    display: flex;
+
+    flex-direction: column;
+
+    overflow: hidden;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 18px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.06);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+.saved-place-card:hover {
+    transform: translateY(-5px);
+
+    border-color: #dbeafe;
+
+    box-shadow:
+        0 14px 35px rgba(0, 0, 0, 0.10);
+}
+
+
+/* =========================================================
+   CARD IMAGE
+   ========================================================= */
+
+.saved-place-image-wrapper {
+    position: relative;
+
+    width: 100%;
+
+    height: 220px;
+
+    overflow: hidden;
+
+    background: #f1f5f9;
+}
+
+
+.saved-place-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+        transform 0.4s ease;
+}
+
+
+.saved-place-card:hover
+.saved-place-image {
+    transform: scale(1.04);
+}
+
+
+.saved-place-category {
+    position: absolute;
+
+    top: 14px;
+    left: 14px;
+
+    padding: 7px 11px;
+
+    border-radius: 999px;
+
+    background:
+        rgba(255, 255, 255, 0.94);
+
+    color: #374151;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.3px;
+
+    text-transform: uppercase;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+
+.saved-place-remove-top {
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.94);
+
+    color: #64748b;
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.10);
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.saved-place-remove-top:hover {
+    background: #fff1f2;
+
+    color: #e11d48;
+
+    transform: scale(1.08);
+}
+
+
+/* =========================================================
+   CARD CONTENT
+   ========================================================= */
+
+.saved-place-card-content {
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    padding: 20px;
+}
+
+
+.saved-place-card-content h3 {
+    margin: 0 0 8px;
+
+    color: #111827;
+
+    font-size: 20px;
+
+    font-weight: 800;
+
+    line-height: 1.3;
+}
+
+
+.saved-place-location {
+    margin: 0 0 12px;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+.saved-place-description {
+    margin: 0 0 18px;
+
+    color: #64748b;
+
+    font-size: 14px;
+
+    line-height: 1.65;
+}
+
+
+/* =========================================================
+   RATING / LIKE SUMMARY
+   ========================================================= */
+
+.saved-place-summary {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-top: auto;
+
+    margin-bottom: 18px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid #f1f5f9;
+}
+
+
+.saved-place-rating {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+}
+
+
+.saved-place-rating-stars {
+    color: #f59e0b;
+
+    font-size: 14px;
+
+    letter-spacing: 1px;
+}
+
+
+.saved-place-rating-value {
+    color: #475569;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+.saved-place-likes {
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+
+.saved-place-heart {
+    color: #e11d48;
+
+    font-size: 17px;
+
+    line-height: 1;
+}
+
+
+/* =========================================================
+   CARD ACTIONS
+   ========================================================= */
+
+.saved-place-actions {
+    display: flex;
+
+    gap: 10px;
+}
+
+
+.saved-place-explore {
+    flex: 1;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+
+    padding: 10px 15px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #6366f1
+        );
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.saved-place-explore:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 6px 16px rgba(79, 70, 229, 0.25);
+}
+
+
+.saved-place-remove {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+
+    padding: 10px 14px;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+
+.saved-place-remove:hover {
+    border-color: #fecdd3;
+
+    background: #fff1f2;
+
+    color: #e11d48;
+}
+
+
+.saved-place-remove:disabled,
+.saved-place-explore:disabled {
+    opacity: 0.6;
+
+    cursor: wait;
+}
+
+
+/* =========================================================
+   LOADING
+   ========================================================= */
+
+.saved-places-loading {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 280px;
+
+    padding: 40px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 18px;
+
+    background: #ffffff;
+}
+
+
+.saved-loading-spinner {
+    width: 38px;
+    height: 38px;
+
+    margin-bottom: 15px;
+
+    border: 4px solid #e2e8f0;
+
+    border-top-color: #6366f1;
+
+    border-radius: 50%;
+
+    animation:
+        savedPlaceSpin 0.8s linear infinite;
+}
+
+
+.saved-places-loading p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+@keyframes savedPlaceSpin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* =========================================================
+   EMPTY / ERROR MESSAGE
+   ========================================================= */
+
+.saved-places-message {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 300px;
+
+    padding: 40px 25px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 18px;
+
+    background: #ffffff;
+
+    text-align: center;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+
+.saved-message-icon {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+
+    margin-bottom: 18px;
+
+    border-radius: 50%;
+
+    background: #f8fafc;
+
+    font-size: 28px;
+}
+
+
+.saved-places-message h3 {
+    margin: 0 0 8px;
+
+    color: #111827;
+
+    font-size: 22px;
+
+    font-weight: 800;
+}
+
+
+.saved-places-message p {
+    max-width: 520px;
+
+    margin: 0 0 22px;
+
+    color: #64748b;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   EXPLORE BUTTON
+   ========================================================= */
+
+.saved-explore-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 10px 18px;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #6366f1
+        );
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.saved-explore-button:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 7px 18px rgba(79, 70, 229, 0.25);
+}
+
+
+/* =========================================================
+   RETRY BUTTON
+   ========================================================= */
+
+.saved-retry-button {
+    min-height: 42px;
+
+    padding: 10px 18px;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #475569;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+
+.saved-retry-button:hover {
+    border-color: #cbd5e1;
+
+    background: #f8fafc;
+
+    color: #111827;
+}
+
+
+/* =========================================================
+   ERROR STATE
+   ========================================================= */
+
+.saved-places-error
+.saved-message-icon {
+    background: #fff7ed;
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET
+   ========================================================= */
+
+@media (max-width: 950px) {
+
+    .saved-places-grid {
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+    .saved-places-hero {
+        padding: 50px 18px 45px;
+    }
+
+
+    .saved-places-hero h1 {
+        font-size: 32px;
+    }
+
+
+    .saved-places-hero p {
+        font-size: 14px;
+    }
+
+
+    .saved-places-section {
+        padding: 35px 15px 60px;
+    }
+
+
+    .saved-places-heading {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 12px;
+
+        margin-bottom: 22px;
+    }
+
+
+    .saved-places-heading h2 {
+        font-size: 24px;
+    }
+
+
+    .saved-places-grid {
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+    }
+
+
+    .saved-place-image-wrapper {
+        height: 210px;
+    }
+
+
+    .saved-place-card-content {
+        padding: 17px;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL SCREENS
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+    .saved-places-hero h1 {
+        font-size: 28px;
+    }
+
+
+    .saved-place-actions {
+        flex-direction: column;
+    }
+
+
+    .saved-place-remove {
+        width: 100%;
+    }
+
+}
+/* =========================================================
+   CREATE TRIP BUTTON
+   ========================================================= */
+
+.saved-places-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.create-trip-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 0 18px;
+
+    border-radius: 11px;
+    border: 1px solid #c7d2fe;
+
+    background: #eef2ff;
+    color: #4f46e5;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+
+    text-decoration: none;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.create-trip-button:hover {
+    background: #e0e7ff;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 16px
+        rgba(79, 70, 229, 0.16);
+}
+
+.create-trip-button:active {
+    transform: scale(0.97);
+}
+
+@media (max-width: 600px) {
+
+    .saved-places-heading-row {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .create-trip-button {
+        width: 100%;
+    }
+}
