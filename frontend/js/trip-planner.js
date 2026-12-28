@@ -5,13 +5,13 @@
 // ============================================================
 
 const PLACES_API =
-    "http://localhost:5000/api/places";
+    `${(window.location.port === "3000" ? "http://localhost:5000" : window.location.origin)}/api/places`;
 
 const SAVED_PLACES_API =
-    "http://localhost:5000/api/saved-places";
+    `${(window.location.port === "3000" ? "http://localhost:5000" : window.location.origin)}/api/saved-places`;
 
 const TRIPS_API =
-    "http://localhost:5000/api/trips";
+    `${(window.location.port === "3000" ? "http://localhost:5000" : window.location.origin)}/api/trips`;
 
 
 // ============================================================

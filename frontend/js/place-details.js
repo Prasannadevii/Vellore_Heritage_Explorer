@@ -9,13 +9,13 @@
 // =========================================================
 
 const API_URL =
-    "http://localhost:5000/api/places";
+    `${(window.location.port === "3000" ? "http://localhost:5000" : window.location.origin)}/api/places`;
 
 const CONTRIBUTION_API =
-    "http://localhost:5000/api/contributions";
+    `${(window.location.port === "3000" ? "http://localhost:5000" : window.location.origin)}/api/contributions`;
 
 const LIKE_API =
-    "http://localhost:5000/api/likes";
+    `${(window.location.port === "3000" ? "http://localhost:5000" : window.location.origin)}/api/likes`;
 
 
 // =========================================================
@@ -891,7 +891,7 @@ async function handlePlaceSave() {
 
         const response =
             await fetch(
-                `http://localhost:5000/api/saved-places/${encodeURIComponent(placeId)}`,
+                `${(window.location.port === "3000" ? "http://localhost:5000" : window.location.origin)}/api/saved-places/${encodeURIComponent(placeId)}`,
                 {
                     method: "PUT",
 
@@ -1045,7 +1045,7 @@ async function loadSavedPlaceStatus() {
 
         const response =
             await fetch(
-                `http://localhost:5000/api/saved-places/${encodeURIComponent(placeId)}/status`,
+                `${(window.location.port === "3000" ? "http://localhost:5000" : window.location.origin)}/api/saved-places/${encodeURIComponent(placeId)}/status`,
                 {
                     method: "GET",
 

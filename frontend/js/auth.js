@@ -4,7 +4,7 @@
 // Handles Login + Register
 // ============================================================
 
-const AUTH_API_URL = "http://localhost:5000/api/auth";
+const AUTH_API_URL = `${(window.location.port === "3000" ? "http://localhost:5000" : window.location.origin)}/api/auth`;
 
 
 // ============================================================

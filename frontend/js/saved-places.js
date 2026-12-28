@@ -4,7 +4,7 @@
 // =========================================================
 
 const SAVED_PLACES_API =
-    "http://localhost:5000/api/saved-places";
+    `${(window.location.port === "3000" ? "http://localhost:5000" : window.location.origin)}/api/saved-places`;
 
 
 // =========================================================

@@ -4,7 +4,7 @@
 // ============================================================
 
 const CONTRIBUTIONS_API =
-    "http://localhost:5000/api/contributions";
+    `${(window.location.port === "3000" ? "http://localhost:5000" : window.location.origin)}/api/contributions`;
 
 
 // ============================================================

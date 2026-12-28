@@ -4,10 +4,10 @@
 // ============================================================
 
 const ADMIN_API =
-    "http://localhost:5000/api/admin";
+    `${(window.location.port === "3000" ? "http://localhost:5000" : window.location.origin)}/api/admin`;
 
 const PLACES_API =
-    "http://localhost:5000/api/places";
+    `${(window.location.port === "3000" ? "http://localhost:5000" : window.location.origin)}/api/places`;
 
 
 // ============================================================

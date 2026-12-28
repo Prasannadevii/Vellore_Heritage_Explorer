@@ -5,7 +5,7 @@
 // ============================================================
 
 const MY_TRIPS_API =
-    "http://localhost:5000/api/trips";
+    `${(window.location.port === "3000" ? "http://localhost:5000" : window.location.origin)}/api/trips`;
 
 
 // ============================================================

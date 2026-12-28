@@ -3,7 +3,7 @@
 // Frontend Application
 // =========================================================
 
-const API_URL = "http://localhost:5000/api/places";
+const API_URL = `${(window.location.port === "3000" ? "http://localhost:5000" : window.location.origin)}/api/places`;
 
 // Cache all places returned by MongoDB.
 // Category/location/sort filters use this cache so they do not
