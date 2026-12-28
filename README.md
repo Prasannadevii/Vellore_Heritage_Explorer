@@ -1,4 +1,5 @@
 # VELLORE DISCOVER
+**The website is live** : https://vellore-heritage-explorer.onrender.com
 
 **Vellore Discover** is a multimedia-based local discovery platform designed to help users explore the heritage, culture, nature, landmarks, and lesser-known destinations of Vellore.
 
