@@ -1,4 +1,4 @@
-# Environment variables and secrets
+# Environment variables
 backend/.env
 .env
 .env.*
@@ -14,17 +14,19 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Temporary files
-*.tmp
-*.temp
-
-# Editor files
-.vscode/
-.idea/
-
 # OS files
 .DS_Store
 Thumbs.db
 
-# Scratch and temporary working files
-scratch/
+# Editor settings
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Generated travel story exports and user-uploaded images
+backend/exports/
+backend/temp_stories/
+backend/uploads/story_images/

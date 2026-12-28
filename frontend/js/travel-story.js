@@ -455,7 +455,7 @@ async function uploadStagedFiles() {
         if (startBtn) startBtn.disabled = true;
         if (progressContainer) progressContainer.style.display = "block";
         if (progressBar) progressBar.style.width = "40%";
-        if (progressText) progressText.textContent = `Uploading ${stagedFilesToUpload.length} photo(s) to Cloudinary...`;
+        if (progressText) progressText.textContent = `Uploading ${stagedFilesToUpload.length} photo(s)...`;
 
         const token = getAuthToken();
         const response = await fetch(`${API_BASE_URL}/travel-stories/upload-images`, {
@@ -469,6 +469,13 @@ async function uploadStagedFiles() {
         if (progressBar) progressBar.style.width = "85%";
 
         const result = await response.json();
+        if (response.status === 401) {
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+            alert("Your login session has expired. Please login again to upload photos.");
+            window.location.href = "login.html?redirect=travel-story.html";
+            return;
+        }
         if (!response.ok || !result.success) {
             throw new Error(result.message || "Upload failed");
         }

@@ -163,6 +163,10 @@ connectDB();
 
 const path = require("path");
 app.use(express.static(path.join(__dirname, "../frontend")));
+app.use(
+  "/uploads/story_images",
+  express.static(path.join(__dirname, "uploads/story_images"))
+);
 
 app.get("/api/health", (req, res) => {
   res.json({

@@ -5,7 +5,7 @@
 // ============================================================
 
 const PLACES_API =
-    "http://`localhost:5000`/api/places";
+    "http://localhost:5000/api/places";
 
 const SAVED_PLACES_API =
     "http://localhost:5000/api/saved-places";

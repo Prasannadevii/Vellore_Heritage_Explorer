@@ -7,9 +7,53 @@ const { isValidImageBuffer } = require("../uploads/storyUploadMiddleware");
 const { renderStoryToMP4, EXPORTS_DIR } = require("../utils/videoRenderer");
 
 // ============================================================
-// CLOUDINARY UPLOAD HELPER FOR STORY IMAGES
-// Uploads personal user photos to dedicated travel-stories folder
+// CLOUDINARY / LOCAL FALLBACK UPLOAD HELPER FOR STORY IMAGES
+// Uses Cloudinary when configured, otherwise saves validated
+// images locally in backend/uploads/story_images
 // ============================================================
+
+const LOCAL_STORY_IMAGES_DIR = path.join(__dirname, "../uploads/story_images");
+
+const isCloudinaryConfigured = () => {
+  return Boolean(
+    process.env.CLOUDINARY_CLOUD_NAME &&
+      process.env.CLOUDINARY_API_KEY &&
+      process.env.CLOUDINARY_API_SECRET
+  );
+};
+
+const getExtFromBuffer = (buffer, originalName) => {
+  if (buffer && buffer.length >= 4) {
+    if (buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) return ".jpg";
+    if (buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4e && buffer[3] === 0x47) return ".png";
+    if (
+      buffer.length >= 12 &&
+      buffer[0] === 0x52 && buffer[1] === 0x49 && buffer[2] === 0x46 && buffer[3] === 0x46 &&
+      buffer[8] === 0x57 && buffer[9] === 0x45 && buffer[10] === 0x42 && buffer[11] === 0x50
+    ) {
+      return ".webp";
+    }
+  }
+  const ext = path.extname(originalName || "").toLowerCase();
+  return [".jpg", ".jpeg", ".png", ".webp"].includes(ext) ? ext : ".jpg";
+};
+
+const saveStoryImageLocally = (file, req) => {
+  if (!fs.existsSync(LOCAL_STORY_IMAGES_DIR)) {
+    fs.mkdirSync(LOCAL_STORY_IMAGES_DIR, { recursive: true });
+  }
+  const ext = getExtFromBuffer(file.buffer, file.originalname);
+  const safeName = `story_${Date.now()}_${Math.random().toString(36).slice(2, 10)}${ext}`;
+  const fullPath = path.join(LOCAL_STORY_IMAGES_DIR, safeName);
+  fs.writeFileSync(fullPath, file.buffer);
+  const baseUrl = `${req.protocol}://${req.get("host")}`;
+  return {
+    url: `${baseUrl}/uploads/story_images/${safeName}`,
+    publicId: `local/${safeName}`,
+    originalName: file.originalname,
+    sourceType: "personal"
+  };
+};
 
 const uploadStoryImageToCloudinary = (file) => {
   return new Promise((resolve, reject) => {
@@ -61,23 +105,28 @@ const uploadStoryImages = async (req, res) => {
       }
     }
 
-    // Upload files concurrently to Cloudinary
+    // Upload files to Cloudinary if configured; otherwise save locally so uploads work without Cloudinary keys
+    const useCloudinary = isCloudinaryConfigured();
     const uploadPromises = req.files.map(async (file) => {
-      const result = await uploadStoryImageToCloudinary(file);
-      return {
-        url: result.secure_url,
-        publicId: result.public_id,
-        originalName: file.originalname,
-        sourceType: "personal",
-        width: result.width,
-        height: result.height
-      };
+      if (useCloudinary) {
+        const result = await uploadStoryImageToCloudinary(file);
+        return {
+          url: result.secure_url,
+          publicId: result.public_id,
+          originalName: file.originalname,
+          sourceType: "personal",
+          width: result.width,
+          height: result.height
+        };
+      }
+      return saveStoryImageLocally(file, req);
     });
 
     const uploadedImages = await Promise.all(uploadPromises);
 
     return res.status(200).json({
       success: true,
+      storage: useCloudinary ? "cloudinary" : "local",
       message: `Successfully uploaded ${uploadedImages.length} image(s).`,
       data: uploadedImages
     });
