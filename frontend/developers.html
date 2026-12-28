@@ -2,13 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>About the Developers | Vellore Discover</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About the Developer | Vellore Discover</title>
     <link rel="stylesheet" href="css/developers.css">
 </head>
 
@@ -19,312 +14,385 @@
     ========================== -->
     <header class="developers-navbar">
         <div class="developers-nav-container">
-
             <a href="index.html" class="developers-logo">
                 Vellore<span>Discover</span>
             </a>
 
-            <a href="index.html" class="back-home-btn">
-                ← Back to Home
-            </a>
-
+            <div class="developers-nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#explore">Explore</a>
+                <a href="travel-story.html">Travel Story</a>
+                <a href="index.html" class="back-home-btn">← Back to Home</a>
+            </div>
         </div>
     </header>
 
-
-    <!-- =========================
-         HERO
-    ========================== -->
     <main>
 
+        <!-- =========================
+             HERO / PROFILE
+        ========================== -->
         <section class="developers-hero">
-
             <div class="hero-decoration hero-decoration-one"></div>
             <div class="hero-decoration hero-decoration-two"></div>
 
-            <div class="developers-hero-content">
-
-                <p class="developers-label">
-                    THE TEAM BEHIND THE PLATFORM
-                </p>
-
-                <h1>
-                    Meet the
-                    <span>Developers</span>
-                </h1>
-
-                <p class="developers-hero-text">
-                    The student developers behind
-                    Vellore Discover and its mission to
-                    make exploring Vellore more interactive,
-                    informative and engaging.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             ABOUT THE TEAM
-        ========================== -->
-        <section class="team-introduction">
-
-            <div class="section-heading">
-                <p class="section-label">
-                    ABOUT THE DEVELOPERS
-                </p>
-
-                <h2>
-                    Built by Students,
-                    Inspired by Vellore
-                </h2>
-            </div>
-
-            <div class="team-introduction-card">
-
-                <div class="introduction-icon">
-                    ✨
+            <div class="profile-hero-grid">
+                <div class="profile-avatar-wrap">
+                    <span class="avatar-fallback" aria-hidden="true">PS</span>
+                    <img
+                        src="images/prasanna_Devi.jpeg"
+                        alt="Portrait of Prasannadevi S"
+                        onerror="this.remove()"
+                    >
                 </div>
 
-                <div class="introduction-content">
-
-                    <p>
-                        <strong>Vellore Discover</strong>
-                        was developed by three student
-                        developers —
-                        <strong>Vansh, Aniket Verma,
-                        and Chandru.</strong>
-                        All three are currently pursuing
-                        their studies at
-                        <strong>VIT Vellore</strong>
-                        and have contributed to the design
-                        and development of this
-                        multimedia-based local discovery
-                        platform.
+                <div class="profile-hero-content">
+                    <p class="developers-label">ABOUT THE DEVELOPER</p>
+                    <h1>Prasannadevi <span>S</span></h1>
+                    <p class="developers-hero-text">
+                        B.Tech Computer Science and Engineering student at VIT Vellore (CGPA 9.22)
+                        with hands-on experience in AI, backend development, data science, and cloud
+                        technologies. I developed <strong>Vellore Discover</strong> to make exploring
+                        Vellore's heritage, culture, nature, landmarks, and hidden gems more interactive
+                        and engaging.
                     </p>
 
-                    <p>
-                        Together, we created
-                        <strong>Vellore Discover</strong>
-                        to provide an interactive and
-                        engaging way for people to explore
-                        the
-                        <strong>heritage, culture, nature,
-                        landmarks, and lesser-known
-                        destinations of Vellore.</strong>
-                    </p>
+                    <div class="hero-actions">
+                        <a href="mailto:prasannadevi.selvakumar@gmail.com" class="action-btn action-primary">
+                            Email Me
+                        </a>
+                        <a
+                            href="https://drive.google.com/file/d/1bGVpnDCysc-osPadfMl0ZBc3N4VnRumS/view?usp=sharing"
+                            class="action-btn action-outline"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Resume
+                        </a>
+                        <a
+                            href="https://github.com/Prasannadevii/Vellore_Heritage_Explorer"
+                            class="action-btn action-outline"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+        <!-- =========================
+             HIGHLIGHTS / FACTS
+        ========================== -->
+        <section class="facts-section">
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <strong>9.22</strong>
+                    <span>CGPA at VIT Vellore</span>
+                </div>
+                <div class="fact-card">
+                    <strong>97.17%</strong>
+                    <span>Class XII · District Topper</span>
+                </div>
+                <div class="fact-card">
+                    <strong>350+</strong>
+                    <span>LeetCode Problems Solved</span>
+                </div>
+                <div class="fact-card">
+                    <strong>16</strong>
+                    <span>Parity Gaps Resolved at Dell</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+             EXPERIENCE
+        ========================== -->
+        <section class="content-section">
+            <div class="section-heading">
+                <p class="section-label">EXPERIENCE</p>
+                <h2>Where I Have Worked</h2>
+                <p>Completed a Software Engineering Internship at Dell Technologies, working on Agentic AI for Cloud and Edge.</p>
+            </div>
+
+            <div class="timeline-grid">
+                <article class="timeline-card">
+                    <span class="meta-badge">Bengaluru, India (Onsite) · June 2026 – July 2026</span>
+                    <h3>Software Engineering Intern (SDE) · Dell Technologies</h3>
+                    <ul>
+                        <li>Developed Agentic AI solutions for Cloud and Edge to automate BIOS policy creation, configuration monitoring, and system updates.</li>
+                        <li>Resolved 16 parity gaps during the migration from DCC CLI to DCEC, improving feature consistency and platform reliability.</li>
+                        <li>Gained hands-on experience in BIOS configuration, firmware management, and enterprise device administration workflows.</li>
+                    </ul>
+                </article>
+
+                <article class="timeline-card">
+                    <span class="meta-badge">Aug 2025 – Dec 2025</span>
+                    <h3>Software Development Intern · .NET Backend Development with AI</h3>
+                    <ul>
+                        <li>Developed AI-enabled backend APIs using the .NET framework for scalable enterprise applications.</li>
+                        <li>Implemented automated unit testing to improve software quality, reliability, and maintainability.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- =========================
+             SKILLS
+        ========================== -->
+        <section class="content-section section-alt">
+            <div class="section-inner">
+                <div class="section-heading">
+                    <p class="section-label">SKILLS</p>
+                    <h2>What I Work With</h2>
                 </div>
 
-            </div>
+                <div class="skills-grid">
+                    <div class="info-card">
+                        <div class="card-icon">{ }</div>
+                        <h3>Programming Languages</h3>
+                        <div class="chips">
+                            <span class="chip">Java</span>
+                            <span class="chip">Python</span>
+                        </div>
+                    </div>
 
+                    <div class="info-card">
+                        <div class="card-icon">⌘</div>
+                        <h3>Core Computer Science</h3>
+                        <div class="chips">
+                            <span class="chip">OOP</span>
+                            <span class="chip">Operating Systems</span>
+                            <span class="chip">Computer Networks</span>
+                            <span class="chip">DBMS</span>
+                            <span class="chip">DSA</span>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="card-icon">◧</div>
+                        <h3>Frontend</h3>
+                        <div class="chips">
+                            <span class="chip">HTML</span>
+                            <span class="chip">CSS</span>
+                            <span class="chip">JavaScript</span>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="card-icon">⚙</div>
+                        <h3>Backend</h3>
+                        <div class="chips">
+                            <span class="chip">Node.js</span>
+                            <span class="chip">Express.js</span>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="card-icon">▤</div>
+                        <h3>Database</h3>
+                        <div class="chips">
+                            <span class="chip">MongoDB</span>
+                            <span class="chip">MySQL</span>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="card-icon">☁</div>
+                        <h3>Cloud &amp; Tools</h3>
+                        <div class="chips">
+                            <span class="chip">AWS</span>
+                            <span class="chip">Git</span>
+                            <span class="chip">GitHub</span>
+                            <span class="chip">VS Code</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
-
         <!-- =========================
-             DEVELOPERS
+             PROJECTS
         ========================== -->
-        <section class="developers-section">
-
+        <section class="content-section">
             <div class="section-heading">
-
-                <p class="section-label">
-                    OUR TEAM
-                </p>
-
-                <h2>
-                    The People Behind
-                    Vellore Discover
-                </h2>
-
-                <p>
-                    Three students working together to
-                    design and develop the platform.
-                </p>
-
+                <p class="section-label">PROJECTS</p>
+                <h2>Things I Have Built</h2>
             </div>
 
-
-            <div class="developers-grid">
-
-                <!-- VANSH -->
-                <article class="developer-card">
-
-                    <div class="developer-avatar avatar-vansh">
-                        V
+            <div class="projects-grid">
+                <article class="info-card project-card">
+                    <span class="meta-badge">Jan 2024 – May 2024</span>
+                    <h3>Online Blood Bank Management System</h3>
+                    <p>
+                        A full-stack web application to streamline blood donation workflows, donor records,
+                        hospital requests, and emergency blood bank inventory. Secure RESTful APIs with
+                        Express.js and MongoDB handle CRUD operations, with a responsive frontend and
+                        real-time status tracking.
+                    </p>
+                    <div class="chips">
+                        <span class="chip">Node.js</span>
+                        <span class="chip">Express.js</span>
+                        <span class="chip">MongoDB</span>
+                        <span class="chip">HTML5</span>
+                        <span class="chip">CSS3</span>
+                        <span class="chip">JavaScript</span>
                     </div>
-
-                    <div class="developer-card-content">
-
-                        <span class="developer-role">
-                            STUDENT DEVELOPER
-                        </span>
-
-                        <h3>
-                            Vansh
-                        </h3>
-
-                        <p class="developer-institution">
-                            🎓 VIT Vellore
-                        </p>
-
-                        <div class="developer-divider"></div>
-
-                        <div class="developer-contact">
-
-                            <span class="contact-label">
-                                CONTACT
-                            </span>
-
-                            <a href="tel:9034742887">
-                                📞 9034742887
-                            </a>
-
-                        </div>
-
-                    </div>
-
                 </article>
 
-
-                <!-- ANIKET VERMA -->
-                <article class="developer-card">
-
-                    <div class="developer-avatar avatar-aniket">
-                        A
+                <article class="info-card project-card">
+                    <span class="meta-badge">Jan 2025 – May 2025</span>
+                    <h3>Photo Sharing Application · Cloud-Based Web Application</h3>
+                    <p>
+                        A secure cloud-based photo sharing application on AWS for image storage and user
+                        authentication. Amazon S3 provides high-availability image storage, and AWS Lambda
+                        handles scalable, serverless image processing and thumbnail generation.
+                    </p>
+                    <div class="chips">
+                        <span class="chip">AWS S3</span>
+                        <span class="chip">AWS Lambda</span>
+                        <span class="chip">API Gateway</span>
+                        <span class="chip">Cognito</span>
+                        <span class="chip">Python</span>
                     </div>
-
-                    <div class="developer-card-content">
-
-                        <span class="developer-role">
-                            STUDENT DEVELOPER
-                        </span>
-
-                        <h3>
-                            Aniket Verma
-                        </h3>
-
-                        <p class="developer-institution">
-                            🎓 VIT Vellore
-                        </p>
-
-                        <div class="developer-divider"></div>
-
-                        <div class="developer-contact">
-
-                            <span class="contact-label">
-                                CONTACT
-                            </span>
-
-                            <a href="tel:9991731744">
-                                📞 9991731744
-                            </a>
-
-                        </div>
-
-                    </div>
-
                 </article>
 
-
-                <!-- CHANDRU -->
-                <article class="developer-card">
-
-                    <div class="developer-avatar avatar-chandru">
-                        C
+                <article class="info-card project-card">
+                    <span class="meta-badge">Aug 2025 – Dec 2025</span>
+                    <h3>Online Voting Management System · Secure and Concurrent Platform</h3>
+                    <p>
+                        A secure client-server voting platform demonstrating Operating Systems thread
+                        synchronization and Computer Networks protocols. Prevents race conditions and
+                        TOCTOU double-voting using <code>threading.Lock</code> and atomic transactions
+                        (<code>BEGIN IMMEDIATE</code>), with Berkeley TCP socket streaming, 4-byte
+                        length-prefixed framing, and real-time observability dashboards.
+                    </p>
+                    <div class="chips">
+                        <span class="chip">Python</span>
+                        <span class="chip">Flask</span>
+                        <span class="chip">SQLite</span>
+                        <span class="chip">Multithreading</span>
+                        <span class="chip">TCP Sockets</span>
+                        <span class="chip">Chart.js</span>
                     </div>
-
-                    <div class="developer-card-content">
-
-                        <span class="developer-role">
-                            STUDENT DEVELOPER
-                        </span>
-
-                        <h3>
-                            Chandru
-                        </h3>
-
-                        <p class="developer-institution">
-                            🎓 VIT Vellore
-                        </p>
-
-                        <div class="developer-divider"></div>
-
-                        <div class="developer-contact">
-
-                            <span class="contact-label">
-                                CONTACT
-                            </span>
-
-                            <a href="tel:8248855946">
-                                📞 8248855946
-                            </a>
-
-                        </div>
-
-                    </div>
-
                 </article>
 
+                <article class="info-card project-card">
+                    <span class="meta-badge">Aug 2026 – Present</span>
+                    <h3>Explainable AI-Based Multimodal Stress Detection System</h3>
+                    <p>
+                        Developing a multimodal stress detection system using text, speech, physiological
+                        signals, and keystroke dynamics, and integrating Explainable AI techniques
+                        (SHAP, LIME) to interpret feature contributions and improve model transparency.
+                    </p>
+                    <div class="chips">
+                        <span class="chip">Python</span>
+                        <span class="chip">Machine Learning</span>
+                        <span class="chip">Deep Learning</span>
+                        <span class="chip">SHAP / LIME</span>
+                        <span class="chip">Signal Processing</span>
+                    </div>
+                </article>
             </div>
-
         </section>
 
-
         <!-- =========================
-             PROJECT MESSAGE
+             EDUCATION & ACHIEVEMENTS
         ========================== -->
-        <section class="project-message">
+        <section class="content-section section-alt">
+            <div class="section-inner two-col-grid">
+                <div>
+                    <div class="section-heading left-aligned">
+                        <p class="section-label">EDUCATION</p>
+                        <h2>Where I Studied</h2>
+                    </div>
 
-            <div class="project-message-card">
+                    <div class="timeline-grid">
+                        <article class="timeline-card">
+                            <span class="meta-badge">Vellore, India · August 2023 – Present</span>
+                            <h3>Vellore Institute of Technology</h3>
+                            <ul>
+                                <li>B.Tech Computer Science and Engineering · CGPA 9.22</li>
+                            </ul>
+                        </article>
 
-                <div class="project-message-icon">
-                    📍
+                        <article class="timeline-card">
+                            <span class="meta-badge">Pudukkottai, India · June 2022 – April 2023</span>
+                            <h3>Government Higher Secondary School</h3>
+                            <ul>
+                                <li>Higher Secondary Education · 97.17% (District Topper)</li>
+                            </ul>
+                        </article>
+                    </div>
                 </div>
 
                 <div>
-                    <p class="project-message-label">
-                        OUR PROJECT
-                    </p>
+                    <div class="section-heading left-aligned">
+                        <p class="section-label">ACHIEVEMENTS</p>
+                        <h2>Recognition &amp; Certificates</h2>
+                    </div>
 
-                    <h2>
-                        Discover Vellore.
-                        Experience It Differently.
-                    </h2>
+                    <div class="timeline-grid">
+                        <article class="timeline-card">
+                            <h3>Scholarships &amp; Awards</h3>
+                            <ul>
+                                <li>100% Tuition Fee Scholarship under the STARS Scheme at VIT Vellore (2023–2027).</li>
+                                <li>District Topper with 97.17% in Class XII (State Board Examination).</li>
+                                <li>Selected for the Dell Technologies Summer Internship Program 2026.</li>
+                                <li>Solved 350+ problems on LeetCode.</li>
+                            </ul>
+                        </article>
 
-                    <p>
-                        Vellore Discover brings together
-                        places, stories, images, videos
-                        and community experiences to help
-                        people discover more of Vellore.
-                    </p>
+                        <article class="timeline-card">
+                            <h3>Certifications</h3>
+                            <div class="chips" style="margin-top: 10px;">
+                                <span class="chip">Software Intern Certificate (Dell)</span>
+                                <span class="chip">Full Stack (Coursera)</span>
+                                <span class="chip">Java Basics (HackerRank)</span>
+                                <span class="chip">AWS Skill Builder</span>
+                            </div>
+                        </article>
+                    </div>
                 </div>
-
             </div>
+        </section>
 
+        <!-- =========================
+             CONNECT CTA
+        ========================== -->
+        <section class="project-message">
+            <div class="project-message-card">
+                <div class="project-message-icon">✉️</div>
+                <div class="project-message-body">
+                    <p class="project-message-label">LET'S CONNECT</p>
+                    <h2>Discover Vellore. Experience It Differently.</h2>
+                    <p>
+                        Have a question about <strong>Vellore Discover</strong> or want to collaborate?
+                        Feel free to reach out anytime.
+                    </p>
+                    <div class="hero-actions" style="margin-top: 18px; justify-content: flex-start;">
+                        <a href="mailto:prasannadevi.selvakumar@gmail.com" class="action-btn action-dark">
+                            prasannadevi.selvakumar@gmail.com
+                        </a>
+                        <a href="index.html" class="action-btn action-soft">
+                            Explore Vellore Discover
+                        </a>
+                    </div>
+                </div>
+            </div>
         </section>
 
     </main>
-
 
     <!-- =========================
          FOOTER
     ========================== -->
     <footer class="developers-footer">
-
         <div class="developers-footer-content">
-
-            <p>
-                © 2026 Vellore Discover
-            </p>
-
-            <a href="index.html">
-                Vellore Discover
-            </a>
-
+            <p>© 2026 Vellore Discover · Built by Prasannadevi S</p>
+            <a href="index.html">Vellore Discover</a>
         </div>
-
     </footer>
 
 </body>
